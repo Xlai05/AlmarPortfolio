@@ -39,7 +39,8 @@ h2 { font-size: 1rem; font-weight: 600; }
 /* about */
 .about-body { display: grid; grid-template-columns: 1fr 170px; gap: 3rem; align-items: start; }
 .about-body p { max-width: 36rem; margin-bottom: 1rem; }
-.about-body img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); }
+.about-body img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; }
+.profile-picture { filter: grayscale(100%) !important; -webkit-filter: grayscale(100%); }
 dl { margin-top: 2.2rem; display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1.5rem; max-width: 36rem; }
 dt { color: var(--muted); }
 
