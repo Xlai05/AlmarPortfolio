@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Almar Louisse T. Inoferio</title>
-  <link rel="icon" type="image/png" href="images\Port logo.png">
+  <link rel="icon" type="image/png" href="images/Port logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -28,7 +28,7 @@
   <main>
     <div class="wrap hero">
       <h1>Almar Louisse<br>Inoferio</h1>
-      <p>Computer science student at Mapúa Malayan Colleges of Mindanao. I build web, mobile and desktop software.</p>
+      <p>BS Computer Science graduate from Mapúa Malayan Colleges of Mindanao. I build web, mobile and desktop software.</p>
       <p>Recently finished a software development internship at TechAdvise. Open to new opportunities, <a href="#contact">get in touch</a>.</p>
     </div>
 
@@ -37,8 +37,8 @@
         <h2>About</h2>
         <div class="about-body">
           <div>
-            <p>I'm a BS Computer Science student at MMCM. I like working across the stack, from the interface a person touches to the database behind it.</p>
-            <p>Outside class I read open-source code, work through algorithm problems, and study machine learning and cloud computing.</p>
+            <p>I'm a BS Computer Science graduate from MMCM. I like working across the stack, from the interface a person touches to the database behind it.</p>
+            <p>Outside work, I read open-source code, work through algorithm problems, and study machine learning and cloud computing.</p>
             <dl>
               <dt>Languages</dt><dd>Python, JavaScript, Java, C / C++, SQL</dd>
               <dt>Web and tools</dt><dd>React, Node.js, Git, AWS, web design</dd>
@@ -81,30 +81,35 @@
             <span class="row-desc">Manages rental contracts: create, renew and terminate them, with tenant details and house rules.</span>
             <span class="row-stack">C++, .NET</span>
           </a></li>
+
           <li><a class="row" href="https://github.com/Xlai05/RestaurantReview" target="_blank" rel="noopener" data-img="images/project2.png">
             <img class="thumb" src="images/project2.png" alt="" loading="lazy">
             <span class="row-title">Restaurant Reviewer</span>
             <span class="row-desc">Rate local restaurants, either anonymously or under your name.</span>
             <span class="row-stack">Java</span>
           </a></li>
+
           <li><div class="row" data-img="images/project3.png">
             <img class="thumb" src="images/project3.png" alt="" loading="lazy">
             <span class="row-title">SpaceRAAH</span>
             <span class="row-desc">A shooter built with Python Turtle. Enemies get harder the longer you survive.</span>
             <span class="row-stack">Python</span>
           </div></li>
+
           <li><a class="row" href="https://github.com/Xlai05/bsmcm.github.io" target="_blank" rel="noopener" data-img="images/project4.png">
             <img class="thumb" src="images/project4.png" alt="" loading="lazy">
             <span class="row-title">Tubig Lami</span>
             <span class="row-desc">Management system for a water refilling business: employee and admin roles, orders, inventory and sales reports.</span>
             <span class="row-stack">HTML, JavaScript</span>
           </a></li>
+
           <li><a class="row" href="https://github.com/SavvSean/HealthHub" target="_blank" rel="noopener" data-img="images/project5.png">
             <img class="thumb" src="images/project5.png" alt="" loading="lazy">
             <span class="row-title">Health Hub</span>
             <span class="row-desc">Mobile health app with a symptom checker, exercise and food suggestions, activity tracking and weekly goals.</span>
             <span class="row-stack">TypeScript, Firebase</span>
           </a></li>
+
           <li><a class="row" href="https://drive.google.com/file/d/1CIAxt7GJMJ1HQyQ1MXj7IDnYF4e5YgMP/view?usp=drive_link" target="_blank" rel="noopener" data-img="images/incognitoposter.jpg">
             <img class="thumb" src="images/incognitoposter.jpg" alt="" loading="lazy">
             <span class="row-title">Incognito</span>
@@ -154,7 +159,7 @@
   </main>
 
   <footer>
-    <div class="wrap">Almar Louisse Inoferio, BS Computer Science, Mapúa Malayan Colleges of Mindanao</div>
+    <div class="wrap">Almar Louisse Inoferio, BS Computer Science Graduate, Mapúa Malayan Colleges of Mindanao</div>
   </footer>
 
   <img id="preview" alt="">
@@ -172,37 +177,50 @@
         status.textContent = 'Fill in your name, email and message.';
         return;
       }
+
       btn.disabled = true;
       btn.textContent = 'Sending';
       status.textContent = '';
+
       try {
         var res = await fetch('https://formspree.io/f/mgojadol', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
           body: JSON.stringify({ name: name, email: email, message: message })
         });
+
         if (!res.ok) throw new Error('Failed');
+
         status.style.color = '#1e7a46';
-        status.textContent = 'Message sent. I\u2019ll reply soon.';
+        status.textContent = 'Message sent. I’ll reply soon.';
         document.getElementById('contact-name').value = '';
         document.getElementById('contact-email').value = '';
         document.getElementById('contact-message').value = '';
       } catch (e) {
         status.style.color = '#c0392b';
-        status.textContent = 'The message didn\u2019t send. Email me directly instead.';
+        status.textContent = 'The message didn’t send. Email me directly instead.';
       }
+
       btn.disabled = false;
       btn.textContent = 'Send message';
     }
 
     // Project preview follows the cursor
     var preview = document.getElementById('preview');
+
     document.querySelectorAll('.row').forEach(function (row) {
       row.addEventListener('mouseenter', function () {
         preview.src = row.dataset.img;
         preview.classList.add('on');
       });
-      row.addEventListener('mouseleave', function () { preview.classList.remove('on'); });
+
+      row.addEventListener('mouseleave', function () {
+        preview.classList.remove('on');
+      });
+
       row.addEventListener('mousemove', function (e) {
         var x = Math.min(e.clientX + 24, window.innerWidth - 300);
         var y = Math.min(e.clientY + 24, window.innerHeight - 210);
